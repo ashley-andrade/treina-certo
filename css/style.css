@@ -1,14 +1,14 @@
 /* Estilo geral da pagina */
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background: #F5F3F9;
+  background: #F8F3F6;
   color: #333;
   margin: 0;
 }
 
 /* Cabecalho e menu */
 header {
-  background: #4A2C6D;
+  background: #781946;
   color: white;
   padding: 15px 20px;
 }
@@ -70,8 +70,8 @@ nav {
   margin: 6px 0 0 0;
   padding: 6px 0;
   list-style: none;
-  background: #4A2C6D;
-  border: 1px solid #3B2358;
+  background: #781946;
+  border: 1px solid #5A1234;
   border-radius: 4px;
 }
 
@@ -82,7 +82,7 @@ nav {
 }
 
 .menu-grupo ul a:hover {
-  background: #3B2358;
+  background: #5A1234;
   text-decoration: none;
 }
 
@@ -92,7 +92,7 @@ main {
   margin: 20px auto;
   background: white;
   padding: 20px;
-  border-radius: 5px;
+  border-radius: 10px;
 }
 
 /* Tabelas */
@@ -109,7 +109,7 @@ th, td {
 }
 
 th {
-  background: #EFEAF5;
+  background: #F2E4EA;
 }
 
 tr:nth-child(even) {
@@ -140,7 +140,7 @@ textarea {
 /* Botoes */
 .botao, button {
   display: inline-block;
-  background: #4A2C6D;
+  background: #781946;
   color: white;
   padding: 8px 14px;
   border: none;
@@ -151,7 +151,7 @@ textarea {
 }
 
 .botao:hover, button:hover {
-  background: #3B2358;
+  background: #5A1234;
 }
 
 /* Mensagens de sucesso e erro */
@@ -171,12 +171,52 @@ textarea {
   border-radius: 3px;
 }
 
-/* Imagem da pagina inicial no lugar do quadro branco */
-.imagem-inicio {
+/* Pagina inicial */
+.inicio-hero {
+  background: #781946;
+  color: white;
+  padding: 35px 30px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.inicio-hero h2 {
+  margin: 0 0 8px 0;
+  font-size: 26px;
+}
+
+.inicio-hero p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* Cartoes com atalhos para as partes do sistema */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.card {
   display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 5px;
+  background: white;
+  border: 1px solid #EADCE4;
+  border-radius: 12px;
+  padding: 18px;
+  text-decoration: none;
+  color: #333;
+}
+
+.card strong {
+  display: block;
+  color: #781946;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.card span {
+  font-size: 13px;
+  color: #666;
 }
 
 /* Rodape */
