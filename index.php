@@ -11,6 +11,7 @@ require 'includes/cabecalho.php';
   <li><a href="colaboradores/index.php">Colaboradores</a></li>
   <li><a href="treinamentos/index.php">Treinamentos</a></li>
   <li><a href="turmas/index.php">Turmas</a></li>
+  <li><a href="inscricoes/index.php">Inscricoes</a></li>
 </ul>
 
 <?php require 'includes/rodape.php'; ?>
