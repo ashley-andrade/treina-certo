@@ -1,14 +1,14 @@
 /* Estilo geral da pagina */
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background: #f4f4f4;
+  background: #F5F3F9;
   color: #333;
   margin: 0;
 }
 
 /* Cabecalho e menu */
 header {
-  background: #1f4e79;
+  background: #4A2C6D;
   color: white;
   padding: 15px 20px;
 }
@@ -51,7 +51,7 @@ th, td {
 }
 
 th {
-  background: #e6eef7;
+  background: #EFEAF5;
 }
 
 tr:nth-child(even) {
@@ -82,7 +82,7 @@ textarea {
 /* Botoes */
 .botao, button {
   display: inline-block;
-  background: #1f4e79;
+  background: #4A2C6D;
   color: white;
   padding: 8px 14px;
   border: none;
@@ -93,7 +93,7 @@ textarea {
 }
 
 .botao:hover, button:hover {
-  background: #163a5a;
+  background: #3B2358;
 }
 
 /* Mensagens de sucesso e erro */
