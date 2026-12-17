@@ -1,15 +1,13 @@
 <?php
-// Teste da etapa 1: apenas carrega a conexao
-require 'config/conexao.php';
+// Pagina inicial com o menu do sistema
+require 'includes/cabecalho.php';
 ?>
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <title>Gestao de Treinamentos</title>
-</head>
-<body>
-  <h1>Gestao de Treinamentos Corporativos</h1>
-  <p>Conexao OK!</p>
-</body>
-</html>
+
+<h2>Bem-vindo!</h2>
+<p>Escolha uma opcao no menu para comecar.</p>
+
+<ul>
+  <li><a href="departamentos/index.php">Departamentos</a></li>
+</ul>
+
+<?php require 'includes/rodape.php'; ?>

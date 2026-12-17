@@ -1,0 +1,122 @@
+/* Estilo geral da pagina */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f4f4;
+  color: #333;
+  margin: 0;
+}
+
+/* Cabecalho e menu */
+header {
+  background: #1f4e79;
+  color: white;
+  padding: 15px 20px;
+}
+
+header h1 {
+  margin: 0 0 10px 0;
+  font-size: 22px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-right: 15px;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* Caixa central do conteudo */
+main {
+  max-width: 900px;
+  margin: 20px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 5px;
+}
+
+/* Tabelas */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background: #e6eef7;
+}
+
+tr:nth-child(even) {
+  background: #fafafa;
+}
+
+/* Formularios */
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  max-width: 400px;
+  padding: 6px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+/* Botoes */
+.botao, button {
+  display: inline-block;
+  background: #1f4e79;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 3px;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.botao:hover, button:hover {
+  background: #163a5a;
+}
+
+/* Mensagens de sucesso e erro */
+.mensagem-ok {
+  background: #d9f2d9;
+  border: 1px solid #5aa85a;
+  color: #235723;
+  padding: 10px;
+  border-radius: 3px;
+}
+
+.mensagem-erro {
+  background: #f8d7d7;
+  border: 1px solid #c05050;
+  color: #6b2020;
+  padding: 10px;
+  border-radius: 3px;
+}
+
+/* Rodape */
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  padding: 15px;
+}

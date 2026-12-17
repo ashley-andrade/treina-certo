@@ -1,0 +1,23 @@
+<?php
+// Pasta do projeto dentro do htdocs do XAMPP.
+// Usamos isso para os links funcionarem de qualquer subpasta.
+$base = '/projeto-ph';
+?>
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestao de Treinamentos</title>
+  <link rel="stylesheet" href="<?php echo $base; ?>/css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>Gestao de Treinamentos Corporativos</h1>
+  <nav>
+    <a href="<?php echo $base; ?>/index.php">Inicio</a>
+    <a href="<?php echo $base; ?>/departamentos/index.php">Departamentos</a>
+  </nav>
+</header>
+
+<main>
