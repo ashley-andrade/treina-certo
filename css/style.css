@@ -18,6 +18,14 @@ header h1 {
   font-size: 22px;
 }
 
+/* Icone do favicon ao lado do titulo */
+.logo {
+  width: 28px;
+  height: 28px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
 nav a {
   color: white;
   text-decoration: none;

@@ -14,7 +14,7 @@ $base = '/projeto-ph';
 <body>
 
 <header>
-  <h1>Gestao de Treinamentos Corporativos</h1>
+  <h1><img src="<?php echo $base; ?>/public/favicon.ico" alt="Logo" class="logo"> Gestao de Treinamentos Corporativos</h1>
   <nav>
     <a href="<?php echo $base; ?>/index.php">Inicio</a>
 
