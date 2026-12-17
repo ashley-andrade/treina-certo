@@ -28,6 +28,64 @@ nav a:hover {
   text-decoration: underline;
 }
 
+/* Menu com submenus que abrem ao clicar */
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.menu-grupo {
+  position: relative;
+  margin-right: 15px;
+}
+
+.menu-grupo summary {
+  color: white;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Esconde a setinha padrao do navegador */
+.menu-grupo summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Seta propria: para baixo fechado, para cima aberto */
+.menu-grupo summary::after {
+  content: ' \25BE';
+}
+
+.menu-grupo[open] summary::after {
+  content: ' \25B4';
+}
+
+/* Lista que aparece embaixo do grupo */
+.menu-grupo ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: 190px;
+  margin: 6px 0 0 0;
+  padding: 6px 0;
+  list-style: none;
+  background: #4A2C6D;
+  border: 1px solid #3B2358;
+  border-radius: 4px;
+}
+
+.menu-grupo ul a {
+  display: block;
+  margin: 0;
+  padding: 7px 14px;
+}
+
+.menu-grupo ul a:hover {
+  background: #3B2358;
+  text-decoration: none;
+}
+
 /* Caixa central do conteudo */
 main {
   max-width: 900px;

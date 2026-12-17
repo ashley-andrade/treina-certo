@@ -16,12 +16,26 @@ $base = '/projeto-ph';
   <h1>Gestao de Treinamentos Corporativos</h1>
   <nav>
     <a href="<?php echo $base; ?>/index.php">Inicio</a>
-    <a href="<?php echo $base; ?>/departamentos/index.php">Departamentos</a>
-    <a href="<?php echo $base; ?>/colaboradores/index.php">Colaboradores</a>
-    <a href="<?php echo $base; ?>/treinamentos/index.php">Treinamentos</a>
-    <a href="<?php echo $base; ?>/turmas/index.php">Turmas</a>
-    <a href="<?php echo $base; ?>/inscricoes/index.php">Inscricoes</a>
-    <a href="<?php echo $base; ?>/relatorios/index.php">Relatorios</a>
+
+    <!-- Submenu de Recursos Humanos (abre ao clicar) -->
+    <details class="menu-grupo">
+      <summary>Recursos Humanos</summary>
+      <ul>
+        <li><a href="<?php echo $base; ?>/departamentos/index.php">Departamentos</a></li>
+        <li><a href="<?php echo $base; ?>/colaboradores/index.php">Colaboradores</a></li>
+      </ul>
+    </details>
+
+    <!-- Submenu de Gestao de Treinamentos -->
+    <details class="menu-grupo">
+      <summary>Gestao T&amp;D</summary>
+      <ul>
+        <li><a href="<?php echo $base; ?>/treinamentos/index.php">Treinamentos</a></li>
+        <li><a href="<?php echo $base; ?>/turmas/index.php">Turmas</a></li>
+        <li><a href="<?php echo $base; ?>/inscricoes/index.php">Inscricoes</a></li>
+        <li><a href="<?php echo $base; ?>/relatorios/index.php">Relatorios</a></li>
+      </ul>
+    </details>
   </nav>
 </header>
 
