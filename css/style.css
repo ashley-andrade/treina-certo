@@ -1,14 +1,14 @@
 /* Estilo geral da pagina */
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background: #F8F3F6;
+  background: #F7F4FC;
   color: #333;
   margin: 0;
 }
 
 /* Cabecalho e menu */
 header {
-  background: #781946;
+  background: #4E0BB3;
   color: white;
   padding: 15px 20px;
 }
@@ -70,8 +70,8 @@ nav {
   margin: 6px 0 0 0;
   padding: 6px 0;
   list-style: none;
-  background: #781946;
-  border: 1px solid #5A1234;
+  background: #4E0BB3;
+  border: 1px solid #3A0886;
   border-radius: 4px;
 }
 
@@ -82,7 +82,7 @@ nav {
 }
 
 .menu-grupo ul a:hover {
-  background: #5A1234;
+  background: #3A0886;
   text-decoration: none;
 }
 
@@ -109,7 +109,7 @@ th, td {
 }
 
 th {
-  background: #F2E4EA;
+  background: #EDE7F8;
 }
 
 tr:nth-child(even) {
@@ -140,7 +140,7 @@ textarea {
 /* Botoes */
 .botao, button {
   display: inline-block;
-  background: #781946;
+  background: #4E0BB3;
   color: white;
   padding: 8px 14px;
   border: none;
@@ -151,7 +151,7 @@ textarea {
 }
 
 .botao:hover, button:hover {
-  background: #5A1234;
+  background: #3A0886;
 }
 
 /* Mensagens de sucesso e erro */
@@ -173,7 +173,7 @@ textarea {
 
 /* Pagina inicial */
 .inicio-hero {
-  background: #781946;
+  background: #4E0BB3;
   color: white;
   padding: 35px 30px;
   border-radius: 14px;
@@ -200,7 +200,7 @@ textarea {
 .card {
   display: block;
   background: white;
-  border: 1px solid #EADCE4;
+  border: 1px solid #E4DAF3;
   border-radius: 12px;
   padding: 18px;
   text-decoration: none;
@@ -209,7 +209,7 @@ textarea {
 
 .card strong {
   display: block;
-  color: #781946;
+  color: #4E0BB3;
   font-size: 16px;
   margin-bottom: 4px;
 }
