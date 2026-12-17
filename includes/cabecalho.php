@@ -17,6 +17,7 @@ $base = '/projeto-ph';
   <nav>
     <a href="<?php echo $base; ?>/index.php">Inicio</a>
     <a href="<?php echo $base; ?>/departamentos/index.php">Departamentos</a>
+    <a href="<?php echo $base; ?>/colaboradores/index.php">Colaboradores</a>
   </nav>
 </header>
 

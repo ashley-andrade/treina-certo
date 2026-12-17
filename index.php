@@ -8,6 +8,7 @@ require 'includes/cabecalho.php';
 
 <ul>
   <li><a href="departamentos/index.php">Departamentos</a></li>
+  <li><a href="colaboradores/index.php">Colaboradores</a></li>
 </ul>
 
 <?php require 'includes/rodape.php'; ?>
