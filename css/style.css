@@ -171,6 +171,14 @@ textarea {
   border-radius: 3px;
 }
 
+/* Imagem da pagina inicial no lugar do quadro branco */
+.imagem-inicio {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
 /* Rodape */
 footer {
   text-align: center;

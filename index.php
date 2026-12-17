@@ -1,18 +1,9 @@
 <?php
-// Pagina inicial com o menu do sistema
+// Pagina inicial: mostra a imagem de abertura
+// (os links do sistema ficam no menu do topo)
 require 'includes/cabecalho.php';
 ?>
 
-<h2>Bem-vindo!</h2>
-<p>Escolha uma opcao no menu para comecar.</p>
-
-<ul>
-  <li><a href="departamentos/index.php">Departamentos</a></li>
-  <li><a href="colaboradores/index.php">Colaboradores</a></li>
-  <li><a href="treinamentos/index.php">Treinamentos</a></li>
-  <li><a href="turmas/index.php">Turmas</a></li>
-  <li><a href="inscricoes/index.php">Inscricoes</a></li>
-  <li><a href="relatorios/index.php">Relatorios</a></li>
-</ul>
+<img src="public/home-fake.png" alt="Pagina inicial" class="imagem-inicio">
 
 <?php require 'includes/rodape.php'; ?>

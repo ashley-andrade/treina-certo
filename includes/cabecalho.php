@@ -9,6 +9,7 @@ $base = '/projeto-ph';
   <meta charset="UTF-8">
   <title>Gestao de Treinamentos</title>
   <link rel="stylesheet" href="<?php echo $base; ?>/css/style.css">
+  <link rel="icon" type="image/x-icon" href="<?php echo $base; ?>/public/favicon.ico">
 </head>
 <body>
 
