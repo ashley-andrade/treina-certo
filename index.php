@@ -9,6 +9,8 @@ require 'includes/cabecalho.php';
 <ul>
   <li><a href="departamentos/index.php">Departamentos</a></li>
   <li><a href="colaboradores/index.php">Colaboradores</a></li>
+  <li><a href="treinamentos/index.php">Treinamentos</a></li>
+  <li><a href="turmas/index.php">Turmas</a></li>
 </ul>
 
 <?php require 'includes/rodape.php'; ?>
