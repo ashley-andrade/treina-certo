@@ -1,16 +1,31 @@
 <?php
 require '../config/conexao.php';
+require '../config/sessao.php';
+exigirPerfil(array('administrador', 'tecnico_sst', 'instrutor', 'colaborador'));
 require '../includes/cabecalho.php';
 
-// Busca as inscricoes com o nome do colaborador e o titulo do treinamento
-$inscricoes = $conexao
-    ->query('SELECT i.*, c.nome AS colaborador, tr.titulo
-             FROM inscricao i
-             JOIN colaborador c ON c.id_colaborador = i.id_colaborador
-             JOIN turma t ON t.id_turma = i.id_turma
-             JOIN treinamento tr ON tr.id_treinamento = t.id_treinamento
-             ORDER BY c.nome')
-    ->fetchAll(PDO::FETCH_ASSOC);
+// O colaborador so ve as suas proprias inscricoes
+$sql = 'SELECT i.*, c.nome AS colaborador, tr.titulo
+        FROM inscricao i
+        JOIN colaborador c ON c.id_colaborador = i.id_colaborador
+        JOIN turma t ON t.id_turma = i.id_turma
+        JOIN treinamento tr ON tr.id_treinamento = t.id_treinamento';
+
+if (perfilLogado() == 'colaborador') {
+    $sql .= ' WHERE i.id_colaborador = ?';
+}
+
+$sql .= ' ORDER BY c.nome';
+
+$stmt = $conexao->prepare($sql);
+
+if (perfilLogado() == 'colaborador') {
+    $stmt->execute(array($_SESSION['id_colaborador']));
+} else {
+    $stmt->execute();
+}
+
+$inscricoes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <h2>Inscricoes</h2>
@@ -21,7 +36,9 @@ $inscricoes = $conexao
   <p class="mensagem-erro">Este colaborador ja esta inscrito nesta turma.</p>
 <?php endif; ?>
 
-<p><a class="botao" href="formulario.php">Nova inscricao</a></p>
+<?php if (temPerfil(array('administrador', 'tecnico_sst', 'instrutor'))): ?>
+  <p><a class="botao" href="formulario.php">Nova inscricao</a></p>
+<?php endif; ?>
 
 <table>
   <tr>
@@ -45,7 +62,11 @@ $inscricoes = $conexao
       <td><?php echo htmlspecialchars($i['data_conclusao'] ?? ''); ?></td>
       <td><?php echo htmlspecialchars($i['data_validade'] ?? ''); ?></td>
       <td>
-        <a href="formulario.php?id_colaborador=<?php echo $i['id_colaborador']; ?>&id_turma=<?php echo $i['id_turma']; ?>">Lancar dados</a>
+        <?php if (temPerfil(array('administrador', 'tecnico_sst', 'instrutor'))): ?>
+          <a href="formulario.php?id_colaborador=<?php echo $i['id_colaborador']; ?>&id_turma=<?php echo $i['id_turma']; ?>">Lancar dados</a>
+        <?php else: ?>
+          -
+        <?php endif; ?>
       </td>
     </tr>
   <?php endforeach; ?>

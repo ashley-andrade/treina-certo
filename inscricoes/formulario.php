@@ -1,5 +1,7 @@
 <?php
 require '../config/conexao.php';
+require '../config/sessao.php';
+exigirPerfil(array('administrador', 'tecnico_sst', 'instrutor'));
 
 // Se veio id_colaborador e id_turma na URL, e edicao; senao, e inscricao nova
 $id_colaborador = (int) ($_GET['id_colaborador'] ?? 0);

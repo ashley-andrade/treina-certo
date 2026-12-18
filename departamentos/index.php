@@ -1,5 +1,7 @@
 <?php
 require '../config/conexao.php';
+require '../config/sessao.php';
+exigirPerfil(array('administrador', 'tecnico_sst'));
 require '../includes/cabecalho.php';
 
 // Busca todos os departamentos em ordem de nome

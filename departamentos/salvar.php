@@ -1,5 +1,7 @@
 <?php
 require '../config/conexao.php';
+require '../config/sessao.php';
+exigirPerfil(array('administrador', 'tecnico_sst'));
 
 // Pega os dados enviados pelo formulario
 $id          = (int) ($_POST['id'] ?? 0);

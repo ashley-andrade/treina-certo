@@ -1,0 +1,48 @@
+/* Estilos da tela de login e do usuario logado */
+
+.login-caixa {
+  max-width: 380px;
+  margin: 60px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.login-caixa h1 {
+  margin: 0 0 5px 0;
+  color: #4E0BB3;
+}
+
+.login-caixa p {
+  margin-top: 0;
+  color: #666;
+}
+
+/* Campo de senha (mesmo visual dos outros campos) */
+input[type="password"] {
+  width: 100%;
+  max-width: 400px;
+  padding: 6px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+/* Area do usuario logado no cabecalho */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.usuario-info {
+  font-size: 14px;
+}
+
+.usuario-info a {
+  color: white;
+  margin-left: 10px;
+}

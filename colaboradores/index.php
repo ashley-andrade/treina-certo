@@ -1,5 +1,7 @@
 <?php
 require '../config/conexao.php';
+require '../config/sessao.php';
+exigirPerfil(array('administrador', 'tecnico_sst', 'instrutor'));
 require '../includes/cabecalho.php';
 
 // Busca os colaboradores junto com o nome do departamento
@@ -19,7 +21,9 @@ $colaboradores = $conexao
   <p class="mensagem-erro">Nao foi possivel excluir: este colaborador esta em uso (tem inscricao).</p>
 <?php endif; ?>
 
-<p><a class="botao" href="formulario.php">Novo colaborador</a></p>
+<?php if (temPerfil(array('administrador', 'tecnico_sst'))): ?>
+  <p><a class="botao" href="formulario.php">Novo colaborador</a></p>
+<?php endif; ?>
 
 <table>
   <tr>
@@ -41,8 +45,12 @@ $colaboradores = $conexao
       <td><?php echo htmlspecialchars($c['departamento'] ?? ''); ?></td>
       <td><?php echo htmlspecialchars($c['data_admissao'] ?? ''); ?></td>
       <td>
-        <a href="formulario.php?id=<?php echo $c['id_colaborador']; ?>">Editar</a> |
-        <a href="excluir.php?id=<?php echo $c['id_colaborador']; ?>">Excluir</a>
+        <?php if (temPerfil(array('administrador', 'tecnico_sst'))): ?>
+          <a href="formulario.php?id=<?php echo $c['id_colaborador']; ?>">Editar</a> |
+          <a href="excluir.php?id=<?php echo $c['id_colaborador']; ?>">Excluir</a>
+        <?php else: ?>
+          -
+        <?php endif; ?>
       </td>
     </tr>
   <?php endforeach; ?>

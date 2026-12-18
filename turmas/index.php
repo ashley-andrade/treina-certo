@@ -1,5 +1,7 @@
 <?php
 require '../config/conexao.php';
+require '../config/sessao.php';
+exigirPerfil(array('administrador', 'tecnico_sst', 'instrutor'));
 require '../includes/cabecalho.php';
 
 // Busca as turmas junto com o titulo do treinamento
@@ -19,7 +21,9 @@ $turmas = $conexao
   <p class="mensagem-erro">Nao foi possivel excluir: esta turma tem inscricoes.</p>
 <?php endif; ?>
 
-<p><a class="botao" href="formulario.php">Nova turma</a></p>
+<?php if (temPerfil(array('administrador', 'tecnico_sst'))): ?>
+  <p><a class="botao" href="formulario.php">Nova turma</a></p>
+<?php endif; ?>
 
 <table>
   <tr>
@@ -37,8 +41,12 @@ $turmas = $conexao
       <td><?php echo htmlspecialchars($t['data_inicio'] ?? ''); ?></td>
       <td><?php echo htmlspecialchars($t['data_fim'] ?? ''); ?></td>
       <td>
-        <a href="formulario.php?id=<?php echo $t['id_turma']; ?>">Editar</a> |
-        <a href="excluir.php?id=<?php echo $t['id_turma']; ?>">Excluir</a>
+        <?php if (temPerfil(array('administrador', 'tecnico_sst'))): ?>
+          <a href="formulario.php?id=<?php echo $t['id_turma']; ?>">Editar</a> |
+          <a href="excluir.php?id=<?php echo $t['id_turma']; ?>">Excluir</a>
+        <?php else: ?>
+          -
+        <?php endif; ?>
       </td>
     </tr>
   <?php endforeach; ?>

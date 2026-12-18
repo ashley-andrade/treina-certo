@@ -1,7 +1,14 @@
 <?php
 require '../config/conexao.php';
+require '../config/sessao.php';
+exigirPerfil(array('administrador', 'tecnico_sst', 'instrutor', 'colaborador'));
 
 $id_colaborador = (int) ($_GET['id_colaborador'] ?? 0);
+
+// Colaborador so pode ver os seus proprios treinamentos
+if (perfilLogado() == 'colaborador') {
+    $id_colaborador = (int) $_SESSION['id_colaborador'];
+}
 
 // Se pediu para gerar, monta o PDF
 if (isset($_GET['gerar'])) {
@@ -86,15 +93,17 @@ require '../includes/cabecalho.php';
 <form method="get" action="vencidos.php">
   <input type="hidden" name="gerar" value="1">
 
-  <label>Colaborador (opcional):</label>
-  <select name="id_colaborador">
-    <option value="0">-- Todos --</option>
-    <?php foreach ($colaboradores as $c): ?>
-      <option value="<?php echo $c['id_colaborador']; ?>">
-        <?php echo htmlspecialchars($c['nome']); ?>
-      </option>
-    <?php endforeach; ?>
-  </select>
+  <?php if (temPerfil(array('administrador', 'tecnico_sst', 'instrutor'))): ?>
+    <label>Colaborador (opcional):</label>
+    <select name="id_colaborador">
+      <option value="0">-- Todos --</option>
+      <?php foreach ($colaboradores as $c): ?>
+        <option value="<?php echo $c['id_colaborador']; ?>">
+          <?php echo htmlspecialchars($c['nome']); ?>
+        </option>
+      <?php endforeach; ?>
+    </select>
+  <?php endif; ?>
 
   <button type="submit">Gerar PDF</button>
 </form>

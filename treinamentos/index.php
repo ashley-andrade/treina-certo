@@ -1,5 +1,7 @@
 <?php
 require '../config/conexao.php';
+require '../config/sessao.php';
+exigirPerfil(array('administrador', 'tecnico_sst', 'instrutor', 'colaborador'));
 require '../includes/cabecalho.php';
 
 // Busca todos os treinamentos em ordem de titulo
@@ -16,7 +18,9 @@ $treinamentos = $conexao
   <p class="mensagem-erro">Nao foi possivel excluir: este treinamento tem turmas cadastradas.</p>
 <?php endif; ?>
 
-<p><a class="botao" href="formulario.php">Novo treinamento</a></p>
+<?php if (temPerfil(array('administrador', 'tecnico_sst'))): ?>
+  <p><a class="botao" href="formulario.php">Novo treinamento</a></p>
+<?php endif; ?>
 
 <table>
   <tr>
@@ -38,8 +42,12 @@ $treinamentos = $conexao
       <td><?php echo htmlspecialchars($t['obrigatorio'] ?? ''); ?></td>
       <td><?php echo htmlspecialchars($t['validade_meses'] ?? ''); ?></td>
       <td>
-        <a href="formulario.php?id=<?php echo $t['id_treinamento']; ?>">Editar</a> |
-        <a href="excluir.php?id=<?php echo $t['id_treinamento']; ?>">Excluir</a>
+        <?php if (temPerfil(array('administrador', 'tecnico_sst'))): ?>
+          <a href="formulario.php?id=<?php echo $t['id_treinamento']; ?>">Editar</a> |
+          <a href="excluir.php?id=<?php echo $t['id_treinamento']; ?>">Excluir</a>
+        <?php else: ?>
+          -
+        <?php endif; ?>
       </td>
     </tr>
   <?php endforeach; ?>
