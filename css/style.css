@@ -1,21 +1,43 @@
+/* ===== Variaveis do tema ===== */
+:root {
+  --roxo: #4E0BB3;
+  --roxo-escuro: #3A0886;
+  --roxo-claro: #EDE7F8;
+  --roxo-borda: #E4DAF3;
+  --fundo: #F7F4FC;
+  --texto: #333;
+  --texto-suave: #666;
+  --texto-fraco: #777;
+  --borda: #ccc;
+  --raio: 6px;
+  --raio-grande: 12px;
+  --sombra-suave: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --sombra-media: 0 4px 14px rgba(78, 11, 179, 0.18);
+  --transicao: 0.18s ease;
+}
+
 /* Estilo geral da pagina */
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #F7F4FC;
-  color: #333;
+  font-family: system-ui, "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
   margin: 0;
 }
 
 /* Cabecalho e menu */
 header {
-  background: #4E0BB3;
+  background: var(--roxo);
   color: white;
   padding: 15px 20px;
+  box-shadow: var(--sombra-suave);
 }
 
 header h1 {
   margin: 0 0 10px 0;
   font-size: 22px;
+  display: flex;
+  align-items: center;
 }
 
 /* Icone do favicon ao lado do titulo */
@@ -29,11 +51,14 @@ header h1 {
 nav a {
   color: white;
   text-decoration: none;
+  padding: 4px 0;
   margin-right: 15px;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--transicao), opacity var(--transicao);
 }
 
 nav a:hover {
-  text-decoration: underline;
+  border-bottom-color: rgba(255, 255, 255, 0.7);
 }
 
 /* Menu com submenus que abrem ao clicar */
@@ -52,6 +77,8 @@ nav {
   color: white;
   cursor: pointer;
   list-style: none;
+  padding: 4px 0;
+  user-select: none;
 }
 
 /* Esconde a setinha padrao do navegador */
@@ -62,6 +89,8 @@ nav {
 /* Seta propria: para baixo fechado, para cima aberto */
 .menu-grupo summary::after {
   content: ' \25BE';
+  display: inline-block;
+  transition: transform var(--transicao);
 }
 
 .menu-grupo[open] summary::after {
@@ -78,20 +107,21 @@ nav {
   margin: 6px 0 0 0;
   padding: 6px 0;
   list-style: none;
-  background: #4E0BB3;
-  border: 1px solid #3A0886;
-  border-radius: 4px;
+  background: var(--roxo);
+  border: 1px solid var(--roxo-escuro);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra-media);
 }
 
 .menu-grupo ul a {
   display: block;
   margin: 0;
   padding: 7px 14px;
+  border-bottom: none;
 }
 
 .menu-grupo ul a:hover {
-  background: #3A0886;
-  text-decoration: none;
+  background: var(--roxo-escuro);
 }
 
 /* Caixa central do conteudo */
@@ -100,7 +130,8 @@ main {
   margin: 20px auto;
   background: white;
   padding: 20px;
-  border-radius: 10px;
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-suave);
 }
 
 /* Tabelas */
@@ -111,23 +142,33 @@ table {
 }
 
 th, td {
-  border: 1px solid #ccc;
+  border: 1px solid var(--borda);
   padding: 8px;
   text-align: left;
 }
 
 th {
-  background: #EDE7F8;
+  background: var(--roxo-claro);
+  color: var(--roxo-escuro);
 }
 
 tr:nth-child(even) {
   background: #fafafa;
 }
 
+tbody tr {
+  transition: background var(--transicao);
+}
+
+tbody tr:hover {
+  background: var(--roxo-claro);
+}
+
 /* Formularios */
 label {
   display: block;
-  margin-top: 10px;
+  margin-top: 12px;
+  margin-bottom: 4px;
   font-weight: bold;
 }
 
@@ -135,53 +176,82 @@ input[type="text"],
 input[type="email"],
 input[type="date"],
 input[type="number"],
+input[type="password"],
 select,
 textarea {
   width: 100%;
   max-width: 400px;
-  padding: 6px;
+  padding: 7px 8px;
   border: 1px solid #aaa;
-  border-radius: 3px;
+  border-radius: var(--raio);
   box-sizing: border-box;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color var(--transicao), box-shadow var(--transicao);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="date"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--roxo);
+  box-shadow: 0 0 0 3px rgba(78, 11, 179, 0.15);
 }
 
 /* Botoes */
 .botao, button {
   display: inline-block;
-  background: #4E0BB3;
+  background: var(--roxo);
   color: white;
   padding: 8px 14px;
   border: none;
-  border-radius: 3px;
+  border-radius: var(--raio);
   text-decoration: none;
   cursor: pointer;
   margin-top: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  transition: background var(--transicao), box-shadow var(--transicao);
 }
 
 .botao:hover, button:hover {
-  background: #3A0886;
+  background: var(--roxo-escuro);
+  box-shadow: var(--sombra-suave);
+}
+
+.botao:focus-visible, button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--roxo);
+  outline-offset: 2px;
 }
 
 /* Mensagens de sucesso e erro */
+.mensagem-ok,
+.mensagem-erro {
+  padding: 10px;
+  border-radius: var(--raio);
+  margin: 12px 0;
+}
+
 .mensagem-ok {
   background: #d9f2d9;
   border: 1px solid #5aa85a;
   color: #235723;
-  padding: 10px;
-  border-radius: 3px;
 }
 
 .mensagem-erro {
   background: #f8d7d7;
   border: 1px solid #c05050;
   color: #6b2020;
-  padding: 10px;
-  border-radius: 3px;
 }
 
 /* Pagina inicial */
 .inicio-hero {
-  background: #4E0BB3;
+  background: linear-gradient(135deg, var(--roxo), var(--roxo-escuro));
   color: white;
   padding: 35px 30px;
   border-radius: 14px;
@@ -208,29 +278,205 @@ textarea {
 .card {
   display: block;
   background: white;
-  border: 1px solid #E4DAF3;
-  border-radius: 12px;
+  border: 1px solid var(--roxo-borda);
+  border-radius: var(--raio-grande);
   padding: 18px;
   text-decoration: none;
-  color: #333;
+  color: var(--texto);
+  transition: transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--roxo);
+  box-shadow: var(--sombra-media);
 }
 
 .card strong {
   display: block;
-  color: #4E0BB3;
+  color: var(--roxo);
   font-size: 16px;
   margin-bottom: 4px;
 }
 
 .card span {
   font-size: 13px;
-  color: #666;
+  color: var(--texto-suave);
 }
 
 /* Rodape */
 footer {
   text-align: center;
-  color: #777;
+  color: var(--texto-fraco);
   font-size: 13px;
   padding: 15px;
+}
+
+/* ===== Telas pequenas (celular) ===== */
+@media (max-width: 768px) {
+  header {
+    padding: 12px 15px;
+  }
+
+  header h1 {
+    font-size: 18px;
+  }
+
+  nav {
+    gap: 4px 0;
+  }
+
+  .menu-grupo {
+    margin-right: 10px;
+  }
+
+  main {
+    margin: 12px;
+    padding: 15px;
+  }
+
+  .inicio-hero {
+    padding: 25px 20px;
+  }
+
+  .inicio-hero h2 {
+    font-size: 22px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* ===== Refinos visuais ===== */
+
+/* Cabecalho fixo no topo */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Link da pagina atual no menu */
+nav a.ativo {
+  border-bottom-color: #fff;
+  font-weight: 600;
+}
+
+/* Conteudo um pouco mais largo e com mais respiro */
+main {
+  max-width: 1100px;
+  padding: 28px 32px;
+}
+
+main > h2 {
+  margin-top: 0;
+  color: var(--roxo-escuro);
+}
+
+/* Tabelas mais limpas */
+table {
+  border: 1px solid var(--roxo-borda);
+  border-radius: var(--raio-grande);
+  overflow: hidden;
+}
+
+th, td {
+  border: none;
+  border-bottom: 1px solid #eee;
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+
+th {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* Links de acao dentro da tabela */
+td a {
+  color: var(--roxo);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+td a:hover {
+  text-decoration: underline;
+}
+
+/* "Excluir" em vermelho sem mudar o HTML */
+td a[href^="excluir"] {
+  color: #b3261e;
+}
+
+/* Mensagens com faixa lateral */
+.mensagem-ok {
+  border-left: 4px solid #5aa85a;
+}
+
+.mensagem-erro {
+  border-left: 4px solid #c05050;
+}
+
+/* Cartoes da home com seta no hover */
+.card {
+  position: relative;
+  padding: 18px 18px 26px;
+}
+
+.card::after {
+  content: '\2192';
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  color: var(--roxo);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity var(--transicao), transform var(--transicao);
+}
+
+.card:hover::after {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Chip do usuario logado no cabecalho */
+.usuario-info span {
+  background: rgba(255, 255, 255, 0.14);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.usuario-info a {
+  opacity: 0.85;
+}
+
+.usuario-info a:hover {
+  opacity: 1;
+}
+
+/* Badge de pendencias no menu */
+.badge {
+  display: inline-block;
+  min-width: 18px;
+  padding: 1px 6px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: #ffd166;
+  color: #4a3200;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  main {
+    padding: 18px;
+  }
 }

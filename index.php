@@ -1,6 +1,12 @@
 <?php
 require 'config/sessao.php';
+require 'config/conexao.php';
 exigirLogin();
+
+// Treinamentos pendentes do usuario logado (para o aviso da home)
+$stmtPend = $conexao->prepare("SELECT COUNT(*) FROM inscricao WHERE id_colaborador = ? AND status = 'inscricao'");
+$stmtPend->execute(array($_SESSION['id_colaborador'] ?? 0));
+$pendenciasInicio = (int) $stmtPend->fetchColumn();
 
 // Pagina inicial com atalhos para as partes do sistema
 require 'includes/cabecalho.php';
@@ -10,6 +16,13 @@ require 'includes/cabecalho.php';
   <h2>Bem-vindo(a), <?php echo htmlspecialchars(nomeLogado()); ?></h2>
   <p>Gerencie treinamentos, colaboradores e inscricoes em um so lugar.</p>
 </div>
+
+<?php if ($pendenciasInicio > 0): ?>
+  <p class="mensagem-erro">
+    Voce tem <?php echo $pendenciasInicio; ?> treinamento(s) pendente(s).
+    <a href="meus_treinamentos.php">Ver meus treinamentos</a>
+  </p>
+<?php endif; ?>
 
 <div class="cards">
   <?php if (temPerfil(array('administrador', 'tecnico_sst'))): ?>

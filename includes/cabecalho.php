@@ -1,6 +1,27 @@
 <?php
 require_once __DIR__ . '/../config/sessao.php';
 $base = BASE_URL;
+
+// Descobre a secao/arquivo atual para destacar o item do menu
+$arquivoAtual = basename($_SERVER['PHP_SELF'] ?? '');
+$secaoAtual   = basename(dirname($_SERVER['PHP_SELF'] ?? ''));
+$classeAtivo  = function ($secao) use ($secaoAtual) {
+    return $secao === $secaoAtual ? ' class="ativo"' : '';
+};
+
+// Quantas inscricoes pendentes o usuario logado tem (para o badge)
+$pendencias = 0;
+if (isset($conexao) && isset($_SESSION['id_colaborador'])) {
+    try {
+        $stmtPend = $conexao->prepare(
+            "SELECT COUNT(*) FROM inscricao WHERE id_colaborador = ? AND status = 'inscricao'"
+        );
+        $stmtPend->execute(array($_SESSION['id_colaborador']));
+        $pendencias = (int) $stmtPend->fetchColumn();
+    } catch (PDOException $e) {
+        $pendencias = 0;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -24,7 +45,9 @@ $base = BASE_URL;
   </div>
 
   <nav>
-    <a href="<?php echo $base; ?>/index.php">Inicio</a>
+    <a href="<?php echo $base; ?>/index.php"<?php echo ($secaoAtual === basename($base) && $arquivoAtual === 'index.php') ? ' class="ativo"' : ''; ?>>Inicio</a>
+
+    <a href="<?php echo $base; ?>/meus_treinamentos.php"<?php echo ($arquivoAtual === 'meus_treinamentos.php') ? ' class="ativo"' : ''; ?>>Meus treinamentos<?php if ($pendencias > 0): ?><span class="badge"><?php echo $pendencias; ?></span><?php endif; ?></a>
 
     <?php if (temPerfil(array('administrador', 'tecnico_sst', 'instrutor'))): ?>
       <!-- Submenu de Recursos Humanos (abre ao clicar) -->
@@ -32,11 +55,11 @@ $base = BASE_URL;
         <summary>Recursos Humanos</summary>
         <ul>
           <?php if (temPerfil(array('administrador', 'tecnico_sst'))): ?>
-            <li><a href="<?php echo $base; ?>/departamentos/index.php">Departamentos</a></li>
+            <li><a href="<?php echo $base; ?>/departamentos/index.php"<?php echo $classeAtivo('departamentos'); ?>>Departamentos</a></li>
           <?php endif; ?>
-          <li><a href="<?php echo $base; ?>/colaboradores/index.php">Colaboradores</a></li>
+          <li><a href="<?php echo $base; ?>/colaboradores/index.php"<?php echo $classeAtivo('colaboradores'); ?>>Colaboradores</a></li>
           <?php if (temPerfil(array('administrador'))): ?>
-            <li><a href="<?php echo $base; ?>/usuarios/index.php">Usuarios</a></li>
+            <li><a href="<?php echo $base; ?>/usuarios/index.php"<?php echo $classeAtivo('usuarios'); ?>>Usuarios</a></li>
           <?php endif; ?>
         </ul>
       </details>
@@ -46,12 +69,12 @@ $base = BASE_URL;
     <details class="menu-grupo">
       <summary>Gestao T&amp;D</summary>
       <ul>
-        <li><a href="<?php echo $base; ?>/treinamentos/index.php">Treinamentos</a></li>
+        <li><a href="<?php echo $base; ?>/treinamentos/index.php"<?php echo $classeAtivo('treinamentos'); ?>>Treinamentos</a></li>
         <?php if (temPerfil(array('administrador', 'tecnico_sst', 'instrutor'))): ?>
-          <li><a href="<?php echo $base; ?>/turmas/index.php">Turmas</a></li>
+          <li><a href="<?php echo $base; ?>/turmas/index.php"<?php echo $classeAtivo('turmas'); ?>>Turmas</a></li>
         <?php endif; ?>
-        <li><a href="<?php echo $base; ?>/inscricoes/index.php">Inscricoes</a></li>
-        <li><a href="<?php echo $base; ?>/relatorios/index.php">Relatorios</a></li>
+        <li><a href="<?php echo $base; ?>/inscricoes/index.php"<?php echo $classeAtivo('inscricoes'); ?>>Inscricoes</a></li>
+        <li><a href="<?php echo $base; ?>/relatorios/index.php"<?php echo $classeAtivo('relatorios'); ?>>Relatorios</a></li>
       </ul>
     </details>
   </nav>

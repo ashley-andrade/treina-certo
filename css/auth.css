@@ -19,6 +19,21 @@
   color: #666;
 }
 
+/* Link no rodape da caixa (criar conta / ja tenho conta) */
+.link-conta {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.link-conta a {
+  color: #4E0BB3;
+  text-decoration: none;
+}
+
+.link-conta a:hover {
+  text-decoration: underline;
+}
+
 /* Campo de senha (mesmo visual dos outros campos) */
 input[type="password"] {
   width: 100%;
@@ -45,4 +60,25 @@ input[type="password"] {
 .usuario-info a {
   color: white;
   margin-left: 10px;
+}
+
+/* ===== Refinos da tela de login ===== */
+.login-caixa {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 32px;
+  border: 1px solid var(--roxo-borda, #E4DAF3);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(78, 11, 179, 0.12);
+}
+
+.login-caixa h1 {
+  font-size: 26px;
+}
+
+.login-caixa button {
+  width: 100%;
+  padding: 11px;
+  margin-top: 18px;
+  font-size: 15px;
 }

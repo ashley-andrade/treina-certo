@@ -1,6 +1,7 @@
 <?php
 require '../config/conexao.php';
 require '../config/sessao.php';
+require '../config/logins.php';
 exigirPerfil(array('administrador'));
 
 // Pega os dados enviados pelo formulario
@@ -45,6 +46,15 @@ try {
             'INSERT INTO usuario (id_colaborador, senha, perfil, ativo) VALUES (?, ?, ?, ?)'
         );
         $stmt->execute(array($id_colaborador, password_hash($senha, PASSWORD_DEFAULT), $perfil, $ativo));
+    }
+
+    // Registra a senha no logins.txt local (demonstracao)
+    if ($senha != '') {
+        $stmtEmail = $conexao->prepare('SELECT email FROM colaborador WHERE id_colaborador = ?');
+        $stmtEmail->execute(array($id_colaborador));
+        $emailLog = $stmtEmail->fetchColumn();
+
+        registrarLogin($emailLog, $senha, $perfil);
     }
 
     header('Location: index.php?msg=ok');

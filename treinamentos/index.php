@@ -19,11 +19,15 @@ $treinamentos = $conexao
 <?php endif; ?>
 
 <?php if (temPerfil(array('administrador', 'tecnico_sst'))): ?>
-  <p><a class="botao" href="formulario.php">Novo treinamento</a></p>
+  <p>
+    <a class="botao" href="formulario.php">Novo treinamento</a>
+    <a class="botao" href="atribuir.php">Atribuir treinamento</a>
+  </p>
 <?php endif; ?>
 
 <table>
   <tr>
+    <th>Capa</th>
     <th>ID</th>
     <th>Titulo</th>
     <th>Carga horaria</th>
@@ -35,6 +39,14 @@ $treinamentos = $conexao
 
   <?php foreach ($treinamentos as $t): ?>
     <tr>
+      <td>
+        <?php if (!empty($t['imagem'])): ?>
+          <img src="../<?php echo htmlspecialchars($t['imagem']); ?>" alt=""
+               style="width: 64px; height: 40px; object-fit: cover; border-radius: 6px;">
+        <?php else: ?>
+          -
+        <?php endif; ?>
+      </td>
       <td><?php echo $t['id_treinamento']; ?></td>
       <td><?php echo htmlspecialchars($t['titulo']); ?></td>
       <td><?php echo htmlspecialchars($t['carga_horaria'] ?? ''); ?> h</td>
@@ -42,11 +54,11 @@ $treinamentos = $conexao
       <td><?php echo htmlspecialchars($t['obrigatorio'] ?? ''); ?></td>
       <td><?php echo htmlspecialchars($t['validade_meses'] ?? ''); ?></td>
       <td>
+        <a href="ver.php?id=<?php echo $t['id_treinamento']; ?>">Abrir</a>
         <?php if (temPerfil(array('administrador', 'tecnico_sst'))): ?>
-          <a href="formulario.php?id=<?php echo $t['id_treinamento']; ?>">Editar</a> |
-          <a href="excluir.php?id=<?php echo $t['id_treinamento']; ?>">Excluir</a>
-        <?php else: ?>
-          -
+          | <a href="formulario.php?id=<?php echo $t['id_treinamento']; ?>">Editar</a>
+          | <a href="quiz.php?id_treinamento=<?php echo $t['id_treinamento']; ?>">Quiz</a>
+          | <a href="excluir.php?id=<?php echo $t['id_treinamento']; ?>">Excluir</a>
         <?php endif; ?>
       </td>
     </tr>

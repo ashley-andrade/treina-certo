@@ -1,0 +1,3 @@
+# Arquivos locais que NAO devem ir para o repositorio
+logins.txt
+public/treinamentos/

@@ -21,7 +21,7 @@ $colaboradores = $conexao
   <p class="mensagem-erro">Nao foi possivel excluir: este colaborador esta em uso (tem inscricao).</p>
 <?php endif; ?>
 
-<?php if (temPerfil(array('administrador', 'tecnico_sst'))): ?>
+<?php if (temPerfil(array('administrador'))): ?>
   <p><a class="botao" href="formulario.php">Novo colaborador</a></p>
 <?php endif; ?>
 
@@ -45,7 +45,7 @@ $colaboradores = $conexao
       <td><?php echo htmlspecialchars($c['departamento'] ?? ''); ?></td>
       <td><?php echo htmlspecialchars($c['data_admissao'] ?? ''); ?></td>
       <td>
-        <?php if (temPerfil(array('administrador', 'tecnico_sst'))): ?>
+        <?php if (temPerfil(array('administrador'))): ?>
           <a href="formulario.php?id=<?php echo $c['id_colaborador']; ?>">Editar</a> |
           <a href="excluir.php?id=<?php echo $c['id_colaborador']; ?>">Excluir</a>
         <?php else: ?>

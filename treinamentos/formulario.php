@@ -12,7 +12,9 @@ $treinamento = array(
     'carga_horaria' => '',
     'modalidade' => 'presencial',
     'obrigatorio' => 'nao',
-    'validade_meses' => ''
+    'validade_meses' => '',
+    'conteudo' => '',
+    'imagem' => null
 );
 
 if ($id > 0) {
@@ -35,9 +37,11 @@ require '../includes/cabecalho.php';
 
 <?php if (isset($_GET['erro']) && $_GET['erro'] == 'titulo'): ?>
   <p class="mensagem-erro">O titulo do treinamento e obrigatorio.</p>
+<?php elseif (isset($_GET['erro']) && $_GET['erro'] == 'imagem'): ?>
+  <p class="mensagem-erro">Imagem invalida. Use JPG, PNG ou WEBP com ate 2 MB.</p>
 <?php endif; ?>
 
-<form method="post" action="salvar.php">
+<form method="post" action="salvar.php" enctype="multipart/form-data">
   <!-- Guarda o id para o salvar.php saber se e UPDATE ou INSERT -->
   <input type="hidden" name="id" value="<?php echo $id; ?>">
 
@@ -46,6 +50,9 @@ require '../includes/cabecalho.php';
 
   <label>Descricao:</label>
   <textarea name="descricao" rows="3"><?php echo htmlspecialchars($treinamento['descricao'] ?? ''); ?></textarea>
+
+  <label>Material do curso (conteudo):</label>
+  <textarea name="conteudo" rows="6"><?php echo htmlspecialchars($treinamento['conteudo'] ?? ''); ?></textarea>
 
   <label>Carga horaria (horas):</label>
   <input type="number" name="carga_horaria" min="0" value="<?php echo htmlspecialchars($treinamento['carga_horaria'] ?? ''); ?>">
@@ -70,6 +77,12 @@ require '../includes/cabecalho.php';
 
   <label>Validade (meses):</label>
   <input type="number" name="validade_meses" min="0" value="<?php echo htmlspecialchars($treinamento['validade_meses'] ?? ''); ?>">
+
+  <label>Imagem de capa (JPG, PNG ou WEBP, ate 2 MB):</label>
+  <?php if (!empty($treinamento['imagem'])): ?>
+    <p><img src="../<?php echo htmlspecialchars($treinamento['imagem']); ?>" alt="Capa atual" style="max-width: 220px; border-radius: 8px;"></p>
+  <?php endif; ?>
+  <input type="file" name="imagem" accept="image/png,image/jpeg,image/webp">
 
   <button type="submit">Salvar</button>
   <a class="botao" href="index.php">Cancelar</a>
